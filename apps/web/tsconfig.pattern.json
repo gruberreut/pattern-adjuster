@@ -1,0 +1,12 @@
+{
+  // The calculations, without the types of the browser's features, so that code which
+  // depends on the display fails the type check.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["src/pattern"],
+  "exclude": ["src/pattern/**/*.test.ts"]
+}

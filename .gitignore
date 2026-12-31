@@ -1,0 +1,13 @@
+# Installed and generated
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secrets and personal settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+.DS_Store

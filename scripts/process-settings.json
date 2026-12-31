@@ -1,0 +1,4 @@
+{
+  "bugTaskNumber": 0,
+  "parts": [{ "name": "web", "folder": "apps/web" }]
+}

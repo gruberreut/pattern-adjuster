@@ -1,0 +1,14 @@
+{
+  // The code that runs in the browser, and the tests. svelte-check reads this one.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["svelte", "vite/client"],
+    // A component without lang="ts" counts as JavaScript, and is checked too.
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["src"]
+}
