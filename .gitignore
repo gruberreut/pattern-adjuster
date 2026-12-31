@@ -11,3 +11,9 @@ coverage/
 .claude/settings.local.json
 
 .DS_Store
+
+# Files that only one editor or IDE reads: the project works the same in any of them
+.vscode/
+.idea/
+.cursor/
+.cursorrules
