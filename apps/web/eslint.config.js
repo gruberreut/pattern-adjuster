@@ -8,6 +8,8 @@ const displayCode = {
   regex: String.raw`^svelte(/|$)|\.svelte(\.ts)?$`,
   message: "Calculations never import display code.",
 };
+const exportWhereDeclared =
+  "Export a type or value where it's declared, not in a list or from another file.";
 const outsidePatternFolder = "Calculations import only from src/pattern/.";
 
 export default defineConfig([
@@ -32,6 +34,52 @@ export default defineConfig([
     },
     // svelte-check finds undefined names, and knows the browser's.
     rules: { "no-undef": "off" },
+  },
+  {
+    files: ["src/**/*.ts", "src/**/*.svelte"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "ExportNamedDeclaration[declaration=null]",
+          message: exportWhereDeclared,
+        },
+        { selector: "ExportAllDeclaration", message: exportWhereDeclared },
+      ],
+    },
+  },
+  {
+    files: ["src/components/**/*.{ts,svelte}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)(entities|features|pattern|export)/",
+              message:
+                "Generic components know nothing about patterns: import no entities, features, calculations or export.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/entities/**/*.{ts,svelte}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)(features|export)/",
+              message: "Entities never import features or the export.",
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     files: ["src/pattern/*.ts"],
