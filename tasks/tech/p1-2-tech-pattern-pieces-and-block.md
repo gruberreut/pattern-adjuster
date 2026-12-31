@@ -9,6 +9,7 @@ The LLD decides the types and the block's source.
 
 - [ ] Types for points, curves and pieces in `apps/web/src/pattern/`
 - [ ] The front and back of the block, as points and curves, with their source named and FreeSewing's MIT notice included
+- [ ] The build keeps the MIT notice, which Vite removes by default, and `apps/web/check-all.sh` fails if it's missing from the built files
 - [ ] The pairs of edges that are sewn together, stored with the block
 - [ ] Tests that each outline is closed, and that each pair of edges matches as the HLD describes
 - [ ] `apps/web/guidelines/CONVENTIONS.md` says that lengths in `src/pattern/` are in millimeters, and outlines are sewing lines

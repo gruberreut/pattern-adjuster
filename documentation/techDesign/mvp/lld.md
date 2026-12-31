@@ -29,7 +29,7 @@ FreeSewing's sizes aren't clothing sizes: by its chest, this one is between a Eu
 
 These are body measurements. Bella adds ease, the extra room in a garment, so the pieces have other widths. The shoulder width field therefore shows 43.1 cm, and accepts 41.1 to 45.1 cm.
 
-The coordinates are copied once, rounded to 0.01 mm. The block's file names its source and holds FreeSewing's copyright and MIT license notice. The published app has to include the notice too, so the file marks it as a comment that the build keeps (`/*! … */`).
+The coordinates are copied once, rounded to 0.01 mm. The block's file names its source and holds FreeSewing's copyright and MIT license notice. The published app has to include the notice too. The file marks it as a legal comment (`/*! … */`), but Vite removes those by default, so `vite.config.ts` sets `build.rolldownOptions.output.comments.legal` to `true`. `check-all.sh` fails if the built files don't contain the notice.
 
 ## Data objects
 
@@ -124,7 +124,7 @@ The others give the screen and the export what they show, because components hol
 
 For each piece, with `outwardShift` = (new width − the base pattern's width) / 2:
 
-1. **Shoulder point:** x moves by `outwardShift`, and y changes so that the point stays on the shoulder's line.
+1. **Shoulder point:** x moves by `outwardShift`, and y changes so that the point stays on the shoulder's line. The upper armhole curve's handle at this end moves by the same x and y. On Bella, it's in the same place as the shoulder point.
 2. **Middle point of the armhole:** x moves by 0.925 × `outwardShift`, and y stays. Its two handles, one on each curve, move by the same amount, so the curves still join without a kink.
 3. **Underarm point and its handle:** they stay.
 
@@ -148,7 +148,7 @@ What follows from this:
 |---|---|
 | `shoulder_moved_as_intended` | the shoulder point's x moved by `outwardShift`, within 0.01 mm |
 | `sewn_edges_match` | the difference in length between the two sides of each pair is the base pattern's, within 0.5 mm |
-| `armhole_is_smooth` | each armhole curve bends in one direction only, and the two curves meet at the middle point within 1° of a straight line |
+| `armhole_is_smooth` | both armhole curves bend only in the direction they bend on the base pattern, and they meet at the middle point within 1° of a straight line |
 | `other_edges_unchanged` | every edge except the shoulder and the armhole is identical to the base pattern's |
 
 The front and back shoulders have different slopes, so they don't get longer by exactly the same amount. For 2 cm, their difference changes by 0.25 mm, which is why the tolerance is 0.5 mm.
@@ -251,7 +251,7 @@ The components are built one at a time, in the table's order, and the user appro
 
 - **The block:** tests that both outlines are closed, that the side seams and darts match within 0.05 mm, and that the back shoulder is 4.6 mm longer than the front one, as on Bella.
 - **The calculation:** tests at 41.1, 43.1 and 45.1 cm, just outside the range, and for a value that isn't a number. At 43.1 cm the result equals the block. For steps of 1 mm over the whole range, every check passes.
-- **The checks:** a test for each one, with a pattern that's damaged so that this check fails.
+- **The checks:** a test for each one, with a pattern that's damaged so that this check fails. For `armhole_is_smooth`, one is a kink, one is a curve that bends both ways, and one is two curves that join smoothly but bend in opposite directions.
 - **The components:** stories, which are also tested for accessibility, and looked at in a wide window and in one of 900 pixels:
   - `NumberField`: filled, empty, with a message, and with long texts
   - `MeasurementField`: valid, and each `problem`
